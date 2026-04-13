@@ -1,0 +1,110 @@
+:root{
+    --light: #FFFFFF;
+    --dark: #000000;
+    --gris_sombre: #353535;
+    --gris_clair: #CECECE;
+    --hover1: #0080FF;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+.imgParagraphe {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.clickableImg {
+    max-width: 650px;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    border: 3px solid var(--gris_sombre);
+    transition: all 0.3s ease;
+}
+
+.clickableImg:hover {
+    transform: scale(1.03);
+}
+
+.legendeImageParagraphe {
+    margin-top: 1rem;
+    font-style: italic;
+    color: var(--gris_sombre);
+    font-size: 1.8rem;
+    text-align: left;
+    max-width: 650px;
+    margin: 2rem auto;
+    padding-left: 0;
+}
+
+#lightbox {
+    /* On force le positionnement par rapport à la fenêtre */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--gris_sombre);
+    
+    /* Centrage parfait */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Par-dessus TOUT */
+    z-index: 9999;
+    
+    /* Démarre caché */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Quand le JS met display:flex → on rend visible */
+#lightbox.active,
+#lightbox[style*="flex"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* L'image en grand */
+#lightboxImg {
+    max-width: 95vw;      /* 95% de la largeur de l'écran */
+    max-height: 95vh;     /* 95% de la hauteur de l'écran */
+    width: auto;
+    height: auto;
+    animation: zoom 0.5s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* Bouton de fermeture */
+#closeLightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 4.5rem;
+    color: var(--light);
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    user-select: none;
+    z-index: 10000;
+}
+
+#closeLightbox:hover {
+    transform: scale(1.2);
+}
+
+
+
+
